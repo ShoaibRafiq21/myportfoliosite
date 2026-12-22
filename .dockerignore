@@ -1,0 +1,10 @@
+# Keep secrets, git history, logs and non-site files out of the image build context.
+.git
+.gitignore
+*.pem
+*.key
+.env
+*.log
+README.md
+evidence/
+scripts/
