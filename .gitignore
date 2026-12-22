@@ -1,0 +1,9 @@
+# Never commit keys, secrets or logs to the repository.
+*.pem
+*.key
+.env
+*.log
+
+# Local OS / editor clutter
+.DS_Store
+Thumbs.db
