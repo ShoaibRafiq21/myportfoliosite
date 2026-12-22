@@ -1,0 +1,50 @@
+=== Item 7: least privilege ===
+--- script permissions (should be 750) ---
+total 20
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec 22 19:24 .
+drwxrwxr-x 5 ubuntu ubuntu 4096 Dec 22 19:24 ..
+-rwxr-x--- 1 ubuntu ubuntu 1760 Dec 22 19:24 backup.sh
+-rwxr-x--- 1 ubuntu ubuntu 2662 Dec 22 19:24 deploy.sh
+-rwxr-x--- 1 ubuntu ubuntu 1393 Dec 22 19:24 healthcheck.sh
+
+--- no keys / secrets in the repository ---
+(end of list - empty means clean)
+
+--- .gitignore ---
+# Never commit keys, secrets or logs to the repository.
+*.pem
+*.key
+.env
+*.log
+
+# Local OS / editor clutter
+.DS_Store
+Thumbs.db
+
+--- .dockerignore ---
+# Keep secrets, git history, logs and non-site files out of the image build context.
+.git
+.gitignore
+*.pem
+*.key
+.env
+*.log
+README.md
+evidence/
+scripts/
+
+--- nginx image contents ---
+/usr/share/nginx/html/50x.html
+/usr/share/nginx/html/about.html
+/usr/share/nginx/html/contact.html
+/usr/share/nginx/html/health.txt
+/usr/share/nginx/html/images/profile.svg
+/usr/share/nginx/html/images/project-cloud.svg
+/usr/share/nginx/html/images/project-robot.svg
+/usr/share/nginx/html/index.html
+/usr/share/nginx/html/projects.html
+/usr/share/nginx/html/script.js
+/usr/share/nginx/html/style.css
+
+--- secret scan inside the image ---
+(end of image scan)

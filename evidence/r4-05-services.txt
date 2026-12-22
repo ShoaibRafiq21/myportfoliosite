@@ -1,0 +1,48 @@
+=== Item 5: unnecessary packages removed ===
+Removed: modemmanager, open-vm-tools, fwupd, udisks2, ubuntu-fan
+Also cleaned orphan dependencies with apt-get autoremove --purge
+
+--- verify removed packages are gone ---
+modemmanager: removed
+open-vm-tools: removed
+fwupd: removed
+udisks2: removed
+ubuntu-fan: removed
+
+--- services disabled/masked ---
+multipathd.service     enabled=masked active=inactive
+multipathd.socket      enabled=masked active=inactive
+apport.service         enabled=masked active=inactive
+pollinate.service      enabled=masked active=inactive
+
+--- running services now ---
+  UNIT                                           LOAD   ACTIVE SUB     DESCRIPTION
+  acpid.service                                  loaded active running ACPI event daemon
+  chrony.service                                 loaded active running chrony, an NTP client/server
+  containerd.service                             loaded active running containerd container runtime
+  cron.service                                   loaded active running Regular background program processing daemon
+  dbus.service                                   loaded active running D-Bus System Message Bus
+  docker.service                                 loaded active running Docker Application Container Engine
+  getty@tty1.service                             loaded active running Getty on tty1
+  irqbalance.service                             loaded active running irqbalance daemon
+  networkd-dispatcher.service                    loaded active running Dispatcher daemon for systemd-networkd
+  packagekit.service                             loaded active running PackageKit Daemon
+  polkit.service                                 loaded active running Authorization Manager
+  rsyslog.service                                loaded active running System Logging Service
+  serial-getty@ttyS0.service                     loaded active running Serial Getty on ttyS0
+  snap.amazon-ssm-agent.amazon-ssm-agent.service loaded active running Service for snap application amazon-ssm-agent.amazon-ssm-agent
+  snapd.service                                  loaded active running Snap Daemon
+  ssh.service                                    loaded active running OpenBSD Secure Shell server
+  systemd-journald.service                       loaded active running Journal Service
+  systemd-logind.service                         loaded active running User Login Management
+  systemd-networkd.service                       loaded active running Network Management
+  systemd-resolved.service                       loaded active running Network Name Resolution
+  systemd-udevd.service                          loaded active running Rule-based Manager for Device Events and Files
+  unattended-upgrades.service                    loaded active running Unattended Upgrades Shutdown
+  user@1000.service                              loaded active running User Manager for UID 1000
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+23 loaded units listed.

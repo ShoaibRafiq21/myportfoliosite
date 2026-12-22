@@ -1,0 +1,35 @@
+=== docker images ===
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+nginx:alpine         25a0ee122bb0        103MB         29.7MB        
+portfolio-site:1.0   a80be61141c7        102MB         28.8MB   U    
+
+=== docker ps ===
+CONTAINER ID   IMAGE                COMMAND                  CREATED         STATUS         PORTS                                 NAMES
+c2075cdeb432   portfolio-site:1.0   "/docker-entrypoint.…"   3 minutes ago   Up 3 minutes   0.0.0.0:80->80/tcp, [::]:80->80/tcp   portfolio
+
+=== curl -I http://localhost/health.txt ===
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Tue, 22 Dec 2026 19:28:11 GMT
+Content-Type: text/plain
+Content-Length: 3
+Last-Modified: Tue, 22 Dec 2026 19:24:08 GMT
+Connection: keep-alive
+ETag: "6b2ace58-3"
+Accept-Ranges: bytes
+
+
+=== curl -I http://localhost/images/profile.svg ===
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Tue, 22 Dec 2026 19:28:11 GMT
+Content-Type: image/svg+xml
+Content-Length: 760
+Last-Modified: Tue, 22 Dec 2026 19:24:08 GMT
+Connection: keep-alive
+ETag: "6b2ace58-2f8"
+Accept-Ranges: bytes
+
+
+=== page title ===
+  <title>Shoaib Rafiq | Portfolio</title>

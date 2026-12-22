@@ -1,0 +1,14 @@
+=== Item 1: updates and unattended-upgrades ===
+--- apt list --upgradable ---
+Listing...
+
+--- /etc/apt/apt.conf.d/20auto-upgrades ---
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+
+--- unattended-upgrades service ---
+enabled
+active
+
+--- dpkg package status ---
+ii  unattended-upgrades 2.12ubuntu9  all          automatic installation of security upgrades

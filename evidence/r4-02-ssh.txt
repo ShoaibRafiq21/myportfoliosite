@@ -1,0 +1,23 @@
+=== Item 2: effective SSH configuration (sshd -T) ===
+maxauthtries 3
+maxsessions 2
+clientalivecountmax 2
+permitrootlogin no
+passwordauthentication no
+x11forwarding no
+tcpkeepalive no
+allowtcpforwarding no
+allowagentforwarding no
+loglevel VERBOSE
+
+=== /etc/ssh/sshd_config.d/00-hardening.conf ===
+PermitRootLogin no
+PasswordAuthentication no
+X11Forwarding no
+AllowTcpForwarding no
+AllowAgentForwarding no
+MaxAuthTries 3
+MaxSessions 2
+ClientAliveCountMax 2
+TCPKeepAlive no
+LogLevel VERBOSE

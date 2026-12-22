@@ -1,0 +1,32 @@
+=== Item 3: UFW status ===
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+
+=== Item 4: listening sockets ===
+Netid State  Recv-Q Send-Q     Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0             127.0.0.54:53         0.0.0.0:*          
+udp   UNCONN 0      0          127.0.0.53%lo:53         0.0.0.0:*          
+udp   UNCONN 0      0      172.31.36.15%ens5:68         0.0.0.0:*          
+udp   UNCONN 0      0              127.0.0.1:323        0.0.0.0:*          
+udp   UNCONN 0      0                  [::1]:323           [::]:*          
+tcp   LISTEN 0      4096           127.0.0.1:41503      0.0.0.0:*          
+tcp   LISTEN 0      4096             0.0.0.0:80         0.0.0.0:*          
+tcp   LISTEN 0      4096             0.0.0.0:22         0.0.0.0:*          
+tcp   LISTEN 0      4096          127.0.0.54:53         0.0.0.0:*          
+tcp   LISTEN 0      4096       127.0.0.53%lo:53         0.0.0.0:*          
+tcp   LISTEN 0      4096                [::]:80            [::]:*          
+tcp   LISTEN 0      4096                [::]:22            [::]:*          
+
+=== docker ps (only port 80 published) ===
+CONTAINER ID   IMAGE                COMMAND                  CREATED         STATUS         PORTS                                 NAMES
+5ba951ada790   portfolio-site:1.0   "/docker-entrypoint.…"   3 minutes ago   Up 3 minutes   0.0.0.0:80->80/tcp, [::]:80->80/tcp   portfolio
