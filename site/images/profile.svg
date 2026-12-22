@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Shoaib Rafiq monogram">
+  <rect width="320" height="320" rx="160" fill="#123d34"/>
+  <circle cx="160" cy="160" r="132" fill="none" stroke="#d7a64b" stroke-width="2"/>
+  <path d="M75 91h170M75 229h170" stroke="#7ab6a7" stroke-width="1" opacity=".55"/>
+  <circle cx="73" cy="160" r="5" fill="#e2ad49"/>
+  <circle cx="247" cy="160" r="5" fill="#e2ad49"/>
+  <text x="160" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="94" font-weight="700" fill="#f3f5eb" letter-spacing="-8">SR</text>
+  <text x="160" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#b9d1c5" letter-spacing="5">SHOAIB RAFIQ</text>
+</svg>
